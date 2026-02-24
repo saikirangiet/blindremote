@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Blind Assist & Safety System</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+h1{
+    text-align:center;
+    padding:15px;
+}
+
+.container{
+    display:flex;
+    justify-content:space-between;
+    padding:20px;
+}
+
+.left-panel{
+    width:55%;
+}
+
+.right-panel{
+    width:40%;
+}
+
+.section{
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:20px;
+    backdrop-filter: blur(10px);
+}
+
+button{
+    width:48%;
+    padding:12px;
+    margin:6px 1%;
+    font-size:15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.voice-btn{
+    background:#3498db;
+    color:white;
+}
+
+.emergency{
+    background:#e74c3c;
+    color:white;
+    width:98%;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.room-btn{
+    background:#2ecc71;
+    color:white;
+}
+
+.phone{
+    background:black;
+    border:8px solid #444;
+    border-radius:30px;
+    height:520px;
+    padding:15px;
+    overflow-y:auto;
+}
+
+.alert{
+    background:#1e1e1e;
+    padding:10px;
+    margin:8px 0;
+    border-radius:12px;
+    animation:fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+a{
+    color:#00ffcc;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>SMART BLIND ASSIST & SAFETY SYSTEM</h1>
+
+<div class="container">
+
+<div class="left-panel">
+
+<div class="section">
+<h2>🎤 Voice Command Buttons</h2>
+
+<button class="voice-btn" onclick="speak('Hello')">Hello</button>
+<button class="voice-btn" onclick="speak('I need water')">I Need Water</button>
+<button class="voice-btn" onclick="speak('I need food')">I Need Food</button>
+<button class="voice-btn" onclick="speak('I need help')">I Need Help</button>
+<button class="voice-btn" onclick="speak('Please come here')">Please Come</button>
+<button class="voice-btn" onclick="speak('Switch on light')">Switch On Light</button>
+<button class="voice-btn" onclick="speak('Switch off fan')">Switch Off Fan</button>
+<button class="voice-btn" onclick="speak('Open the door')">Open Door</button>
+<button class="voice-btn" onclick="speak('Close the window')">Close Window</button>
+
+<button class="emergency" onclick="emergency()">🚨 EMERGENCY</button>
+</div>
+
+<div class="section">
+<h2>🏠 Room Entry Sensors</h2>
+
+<button class="room-btn" onclick="roomAlert('Bedroom')">Bedroom</button>
+<button class="room-btn" onclick="roomAlert('Hall')">Hall</button>
+<button class="room-btn" onclick="roomAlert('Kitchen')">Kitchen</button>
+<button class="room-btn" onclick="roomAlert('Bathroom')">Bathroom</button>
+<button class="room-btn" onclick="roomAlert('Study Room')">Study Room</button>
+</div>
+
+</div>
+
+<div class="right-panel">
+
+<h2 style="text-align:center;">📱 Parent Mobile Interface</h2>
+<div class="phone" id="phoneScreen">
+    <div class="alert">Waiting for alerts...</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function speak(text){
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = 1;
+    window.speechSynthesis.speak(speech);
+}
+
+function addAlert(message){
+    let phone = document.getElementById("phoneScreen");
+    let div = document.createElement("div");
+    div.className="alert";
+    div.innerHTML = message;
+    phone.appendChild(div);
+    phone.scrollTop = phone.scrollHeight;
+}
+
+function roomAlert(room){
+    let voiceMsg = "You entered " + room;
+    speak(voiceMsg);
+
+    let sms = "📩 SMS: Child entered <b>" + room + "</b>";
+    addAlert(sms);
+}
+
+function emergency(){
+    speak("Emergency occurred. Opening Google Maps.");
+
+    let mapsLink = "https://www.google.com/maps";
+
+    let sms = "🚨 <b>EMERGENCY ALERT!</b><br>Location shared.<br><a href='"+mapsLink+"' target='_blank'>Open Google Maps</a>";
+
+    addAlert(sms);
+}
+
+</script>
+
+</body>
+</html>
